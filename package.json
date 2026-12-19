@@ -1,0 +1,33 @@
+{
+  "name": "antigravity-control-center",
+  "version": "1.0.0",
+  "description": "Zero-dependency local visual Control Center to manage Google Antigravity Global Skills, MCP Servers, Plugins, Rules, Live Quota & Token Savings.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/khairulistiyak/antigravity-control-center#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khairulistiyak/antigravity-control-center.git"
+  },
+  "bin": {
+    "antigravity-control-center": "./server.mjs",
+    "agy-control": "./server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "status": "node server.mjs --status",
+    "build:dist": "node scripts/build-single-file.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "antigravity",
+    "mcp",
+    "agent-skills",
+    "token-optimizer",
+    "gemini",
+    "cli",
+    "developer-tools"
+  ]
+}
