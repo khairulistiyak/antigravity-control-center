@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Verify zero runtime dependencies
+        run: |
+          node -e "const p = require('./package.json'); if (p.dependencies && Object.keys(p.dependencies).length) process.exit(1);"
+
+      - name: Syntax check source files
+        run: npm run check
+
+      - name: Verify standalone single-file build is up to date
+        run: |
+          npm run build:dist
+          node --check dist/agy-control.mjs
+          git diff --exit-code dist/
+
+      - name: Smoke test CLI status mode
+        run: |
+          node server.mjs --status
+          node dist/agy-control.mjs --status

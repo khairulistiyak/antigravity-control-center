@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Antigravity Control Center v1.0 — Standalone Single-File Build (Zero Dependencies)
+// Antigravity Control Center v1.1.0 — Standalone Single-File Build (Zero Dependencies)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -9,7 +9,7 @@ import { execFile, execFileSync } from 'node:child_process';
 
 // ── Core Engine ──────────────────────────────────────────────────────────────
 /**
- * Antigravity Control Center — Universal Cross-Platform Core Engine (v1.0)
+ * Antigravity Control Center — Universal Cross-Platform Core Engine (v1.1.0)
  * Zero external dependencies. Auto-detects ~/.gemini/config and `agy` CLI on Windows/macOS/Linux.
  */
 
@@ -17,6 +17,8 @@ import { execFile, execFileSync } from 'node:child_process';
 
 
 
+
+const APP_VERSION = '1.1.0';
 
 function resolveEnvironment() {
   const home = os.homedir();
@@ -597,7 +599,7 @@ function getFullSnapshot(env) {
   const savedPct = maxTokens > 0 ? Math.round((savedTokens / maxTokens) * 100) : 0;
 
   const snap = {
-    version: '1.1.0',
+    version: APP_VERSION,
     platform: process.platform,
     configDir: env.displayConfigDir,
     agyDetected: Boolean(env.agyBin),
@@ -1526,7 +1528,7 @@ function renderDashboardHtml(sessionToken) {
 
 // ── Loopback HTTP Server ─────────────────────────────────────────────────────
 /**
- * Antigravity Control Center v1.0 — Secure Loopback HTTP Server (127.0.0.1 only)
+ * Antigravity Control Center — Secure Loopback HTTP Server (127.0.0.1 only)
  * Zero external dependencies. Protected by per-session 256-bit CSRF token & Origin check.
  */
 
@@ -1722,7 +1724,7 @@ function startListening(port) {
     const url = `http://127.0.0.1:${activePort}`;
     console.log('');
     console.log('  ============================================================');
-    console.log('    Antigravity Control Center v1.0 is running!');
+    console.log(`    Antigravity Control Center v${APP_VERSION} is running!`);
     console.log(`    URL: ${url}`);
     console.log(`    Config: ${env.displayConfigDir}`);
     console.log('    Keep this window open while using the UI (Ctrl+C to stop).');

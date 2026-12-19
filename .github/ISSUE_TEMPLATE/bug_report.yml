@@ -1,0 +1,48 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Antigravity Control Center
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug! Please share enough detail to help us reproduce it.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Launch via `npx` / `AGY-Control-Center.cmd` / `npm start`
+        2. Click on ...
+        3. Observe error ...
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: node_version
+    attributes:
+      label: Node.js Version
+      placeholder: "e.g., v22.12.0 (run `node -v`)"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output or screenshots (optional)
+      description: Please remove any personal paths or secrets before posting.
+      render: shell

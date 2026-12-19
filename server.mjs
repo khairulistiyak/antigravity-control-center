@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * Antigravity Control Center v1.0 — Secure Loopback HTTP Server (127.0.0.1 only)
+ * Antigravity Control Center — Secure Loopback HTTP Server (127.0.0.1 only)
  * Zero external dependencies. Protected by per-session 256-bit CSRF token & Origin check.
  */
 import http from 'node:http';
 import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 import {
+  APP_VERSION,
   applyCustomProfile,
   applyUniversalPreset,
   deleteCustomProfile,
@@ -213,7 +214,7 @@ function startListening(port) {
     const url = `http://127.0.0.1:${activePort}`;
     console.log('');
     console.log('  ============================================================');
-    console.log('    Antigravity Control Center v1.0 is running!');
+    console.log(`    Antigravity Control Center v${APP_VERSION} is running!`);
     console.log(`    URL: ${url}`);
     console.log(`    Config: ${env.displayConfigDir}`);
     console.log('    Keep this window open while using the UI (Ctrl+C to stop).');
