@@ -1,5 +1,5 @@
 /**
- * Antigravity Control Center — Universal Cross-Platform Core Engine (v1.1.0)
+ * Antigravity Control Center — Universal Cross-Platform Core Engine (v1.1.1)
  * Zero external dependencies. Auto-detects ~/.gemini/config and `agy` CLI on Windows/macOS/Linux.
  */
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.1.1';
 
 export function resolveEnvironment() {
   const home = os.homedir();

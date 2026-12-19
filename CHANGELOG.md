@@ -5,12 +5,16 @@ All notable changes to **Antigravity Control Center** are documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.1] - 2026-12-20
+
+### Added
+- Automated GitHub Releases workflow attaching standalone `AGY-Control-Center.cmd` and `agy-control.mjs` binaries.
+- Open-source community files (`CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `.editorconfig`, `.gitattributes`, issue/PR templates, and Node 18/20/22 CI workflow).
 
 ### Changed
-- Synced `v1.1.0` version references across `core.mjs`, `server.mjs`, and `scripts/build-single-file.mjs` using a single `APP_VERSION` source of truth.
+- Synced version references across `core.mjs`, `server.mjs`, and `scripts/build-single-file.mjs` via a single `APP_VERSION` constant.
+- Made `npm run build:dist` Node 18-compatible (`fileURLToPath`) and byte-for-byte deterministic across Windows, macOS, and Linux.
 - Upgraded `README.md` with adaptive Dark/Light hero preview, architecture table, security overview, and CLI reference.
-- Added open-source repository hygiene: `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `.editorconfig`, GitHub issue/PR templates, and GitHub Actions CI.
 
 ## [1.1.0] - 2026-12-19
 

@@ -7,7 +7,7 @@ Toggle Global Skills, MCP Servers, Plugins, and Rules in one click, monitor live
 
 <p>
   <a href="https://github.com/khairulistiyak/antigravity-control-center/releases">
-    <img src="https://img.shields.io/badge/version-1.1.0-10b981?style=flat-square" alt="Version 1.1.0" />
+    <img src="https://img.shields.io/badge/version-1.1.1-10b981?style=flat-square" alt="Version 1.1.1" />
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square" alt="MIT License" />

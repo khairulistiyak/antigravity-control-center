@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Antigravity Control Center v1.1.0 — Standalone Single-File Build (Zero Dependencies)
+// Antigravity Control Center v1.1.1 — Standalone Single-File Build (Zero Dependencies)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -9,7 +9,7 @@ import { execFile, execFileSync } from 'node:child_process';
 
 // ── Core Engine ──────────────────────────────────────────────────────────────
 /**
- * Antigravity Control Center — Universal Cross-Platform Core Engine (v1.1.0)
+ * Antigravity Control Center — Universal Cross-Platform Core Engine (v1.1.1)
  * Zero external dependencies. Auto-detects ~/.gemini/config and `agy` CLI on Windows/macOS/Linux.
  */
 
@@ -18,7 +18,7 @@ import { execFile, execFileSync } from 'node:child_process';
 
 
 
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.1.1';
 
 function resolveEnvironment() {
   const home = os.homedir();
