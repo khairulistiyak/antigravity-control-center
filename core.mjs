@@ -104,9 +104,22 @@ function runAgy(env, args) {
 
 function readFrontmatterDescription(filePath, fallback) {
   try {
-    const head = fs.readFileSync(filePath, 'utf8').slice(0, 1200);
-    const m = /^description:\s*(.+)$/m.exec(head);
-    if (m) return m[1].trim().replace(/^["']|["']$/g, '').slice(0, 140);
+    const head = fs.readFileSync(filePath, 'utf8').slice(0, 1600);
+    const lines = head.split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const m = /^description:\s*(.*)$/.exec(lines[i]);
+      if (!m) continue;
+      let val = m[1].trim().replace(/^["']|["']$/g, '');
+      if (val === '>' || val === '>-' || val === '|' || val === '|-') {
+        const parts = [];
+        for (let j = i + 1; j < lines.length; j++) {
+          if (!/^\s+/.test(lines[j])) break;
+          parts.push(lines[j].trim());
+        }
+        val = parts.join(' ').trim();
+      }
+      if (val) return val.slice(0, 140);
+    }
   } catch {
     // ignore
   }
@@ -174,14 +187,15 @@ export function loadMcps(env) {
   return Object.entries(cfg.mcpServers || {})
     .map(([id, def]) => {
       const tools = countMcpTools(env, id);
-      const transport = def.url || def.serverUrl ? 'http/sse' : def.command || 'stdio';
+      const rawTransport = def.url || def.serverUrl ? 'http/sse' : def.command || 'stdio';
+      const cleanTransport = String(rawTransport).replace(env.home, '~').replace(/\\/g, '/');
       return {
         id,
         enabled: !def.disabled,
         estTokens: tools > 0 ? Math.max(30, tools * 8) : 25,
         badge: tools > 0 ? `${tools} tools` : 'MCP',
         previewable: true,
-        description: `Transport: ${String(transport).slice(0, 72)}`,
+        description: `Transport: ${cleanTransport.slice(0, 64)}`,
       };
     })
     .sort((a, b) => a.id.localeCompare(b.id));
@@ -573,7 +587,7 @@ export function getFullSnapshot(env) {
   const savedPct = maxTokens > 0 ? Math.round((savedTokens / maxTokens) * 100) : 0;
 
   const snap = {
-    version: '1.0.0',
+    version: '1.1.0',
     platform: process.platform,
     configDir: env.displayConfigDir,
     agyDetected: Boolean(env.agyBin),
